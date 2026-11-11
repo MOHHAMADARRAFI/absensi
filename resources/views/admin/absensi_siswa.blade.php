@@ -304,14 +304,28 @@
                                 @if($absen->foto_masuk)
                                 <div class="photo-item">
                                     <div class="photo-label">Foto Masuk</div>
-                                    <img src="{{ asset('storage/' . $absen->foto_masuk) }}" alt="Foto Masuk" onclick="openImgModal(this.src)">
+                                    @if(Storage::disk('public')->exists($absen->foto_masuk))
+                                        <img src="{{ asset('storage/' . $absen->foto_masuk) }}" alt="Foto Masuk" onclick="openImgModal(this.src)">
+                                    @else
+                                        <div style="font-size: 0.72rem; color: #64748b; background: #f8fafc; padding: 12px 6px; border-radius: 6px; text-align: center; border: 1px dashed #cbd5e1;">
+                                            <i class="ph ph-image-broken" style="font-size: 1.25rem; display: block; margin-bottom: 2px; color: #94a3b8;"></i>
+                                            Foto dibersihkan<br><span style="font-size: 0.68rem; color: #94a3b8;">(retensi > 7 hari)</span>
+                                        </div>
+                                    @endif
                                 </div>
                                 @endif
                                 
                                 @if($absen->foto_pulang)
                                 <div class="photo-item">
                                     <div class="photo-label">Foto Pulang</div>
-                                    <img src="{{ asset('storage/' . $absen->foto_pulang) }}" alt="Foto Pulang" onclick="openImgModal(this.src)">
+                                    @if(Storage::disk('public')->exists($absen->foto_pulang))
+                                        <img src="{{ asset('storage/' . $absen->foto_pulang) }}" alt="Foto Pulang" onclick="openImgModal(this.src)">
+                                    @else
+                                        <div style="font-size: 0.72rem; color: #64748b; background: #f8fafc; padding: 12px 6px; border-radius: 6px; text-align: center; border: 1px dashed #cbd5e1;">
+                                            <i class="ph ph-image-broken" style="font-size: 1.25rem; display: block; margin-bottom: 2px; color: #94a3b8;"></i>
+                                            Foto dibersihkan<br><span style="font-size: 0.68rem; color: #94a3b8;">(retensi > 7 hari)</span>
+                                        </div>
+                                    @endif
                                 </div>
                                 @endif
                             </div>

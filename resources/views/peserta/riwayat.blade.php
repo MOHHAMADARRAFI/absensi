@@ -389,14 +389,26 @@
                                 @if($r->foto_masuk || $r->foto_pulang)
                                 <div class="tp-footer">
                                     @if($r->foto_masuk)
-                                        <a href="{{ asset('storage/' . $r->foto_masuk) }}" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; gap: 0.3rem;">
-                                            <i class="ph ph-image"></i> Foto Masuk
-                                        </a>
+                                        @if(Storage::disk('public')->exists($r->foto_masuk))
+                                            <a href="{{ asset('storage/' . $r->foto_masuk) }}" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; gap: 0.3rem;">
+                                                <i class="ph ph-image"></i> Foto Masuk
+                                            </a>
+                                        @else
+                                            <span style="font-size: 0.75rem; color: #64748b; padding: 0.35rem 0.65rem; background: #f1f5f9; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed #cbd5e1;">
+                                                <i class="ph ph-image-broken"></i> Foto Masuk (dibersihkan > 7 hari)
+                                            </span>
+                                        @endif
                                     @endif
                                     @if($r->foto_pulang)
-                                        <a href="{{ asset('storage/' . $r->foto_pulang) }}" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; gap: 0.3rem;">
-                                            <i class="ph ph-image"></i> Foto Pulang
-                                        </a>
+                                        @if(Storage::disk('public')->exists($r->foto_pulang))
+                                            <a href="{{ asset('storage/' . $r->foto_pulang) }}" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; gap: 0.3rem;">
+                                                <i class="ph ph-image"></i> Foto Pulang
+                                            </a>
+                                        @else
+                                            <span style="font-size: 0.75rem; color: #64748b; padding: 0.35rem 0.65rem; background: #f1f5f9; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed #cbd5e1;">
+                                                <i class="ph ph-image-broken"></i> Foto Pulang (dibersihkan > 7 hari)
+                                            </span>
+                                        @endif
                                     @endif
                                 </div>
                                 @endif

@@ -2740,6 +2740,122 @@ th:last-child {
 /* Ensure mobile menu toggle icon is visible */
 .mobile-menu-toggle { color: var(--primary) !important; }
 
+/* Sidebar Nav Categorization & Section Styling */
+.student-sidebar {
+    padding: 1.5rem 1rem 1.25rem !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.student-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.student-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.student-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.student-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.student-sidebar .student-brand {
+    padding: 0 0.5rem 1.25rem !important;
+}
+
+.student-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+}
+
+.student-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.student-nav-group:not(:first-child) {
+    margin-top: 0.35rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.student-nav-caption {
+    font-size: 0.675rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #5EEAD4 !important;
+    opacity: 0.85;
+    padding: 0.2rem 0.65rem 0.3rem !important;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.student-nav-item {
+    padding: 0.6rem 0.85rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    text-decoration: none !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.student-nav-item i {
+    font-size: 1.2rem !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    transition: color 0.2s ease;
+}
+
+.student-nav-item:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    transform: translateX(3px);
+}
+
+.student-nav-item:hover i {
+    color: #ffffff !important;
+}
+
+.student-nav-item.active {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15) !important;
+    transform: none !important;
+}
+
+.student-nav-item.active i {
+    color: #ffffff !important;
+}
+
+.student-nav-badge {
+    margin-left: auto;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.2rem 0.5rem;
+    border-radius: 9999px;
+    background: #f59e0b;
+    color: #1e293b;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* =======================================================
    CRITICAL MOBILE FIXES (OVERRIDING DESKTOP REDESIGN)
    ======================================================= */
