@@ -16,7 +16,7 @@
                 </button>
                 <div>
                     <div class="student-eyebrow">Manajemen</div>
-                    <h1 style="font-size: 1.25rem; font-weight: 800; color: #1E293B; letter-spacing: -0.02em;">Laporan Presensi</h1>
+                    <h1>Laporan Presensi</h1>
                 </div>
             </div>
             <div class="student-date">
@@ -28,13 +28,13 @@
         <div class="student-content">
 
             {{-- Filter Laporan --}}
-            <div class="card mb-4" style="padding: 1.25rem 1.5rem;">
+            <div class="modern-card mb-4" style="padding: 1.25rem 1.5rem;">
                 <form method="GET" action="{{ route('admin.laporan') }}" onsubmit="updateActualValue()"
                     style="display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap;">
                     
                     <div>
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #475569; margin-bottom: 0.5rem;">Peserta</label>
-                        <select name="peserta_id" id="pesertaId" class="form-control" style="width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
+                        <label class="form-label">Peserta</label>
+                        <select name="peserta_id" id="pesertaId" class="form-control" style="width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
                             <option value="semua" {{ $pesertaId == 'semua' ? 'selected' : '' }}>Semua Peserta</option>
                             @foreach($semuaPeserta as $p)
                                 <option value="{{ $p->id }}" {{ $pesertaId == $p->id ? 'selected' : '' }}>{{ $p->name }}</option>
@@ -43,8 +43,8 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #475569; margin-bottom: 0.5rem;">Tipe Filter</label>
-                        <select name="tipe_filter" id="tipeFilter" class="form-control" style="width: auto; min-width: 150px; padding: 0.5rem 0.875rem;" onchange="changeFilterInput()">
+                        <label class="form-label">Tipe Filter</label>
+                        <select name="tipe_filter" id="tipeFilter" class="form-control" style="width: auto; min-width: 150px; padding: 0.55rem 0.9rem;" onchange="changeFilterInput()">
                             <option value="hari" {{ $tipeFilter == 'hari' ? 'selected' : '' }}>Per Hari</option>
                             <option value="minggu" {{ $tipeFilter == 'minggu' ? 'selected' : '' }}>Per Minggu</option>
                             <option value="bulan" {{ $tipeFilter == 'bulan' ? 'selected' : '' }}>Per Bulan</option>
@@ -52,24 +52,24 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #475569; margin-bottom: 0.5rem;">Periode</label>
-                        <input type="date" name="filter_value_hari" id="filterHari" onchange="updateActualValue()" value="{{ $tipeFilter == 'hari' ? $filterValue : now()->format('Y-m-d') }}" class="form-control" style="display: {{ $tipeFilter == 'hari' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
-                        <input type="week" name="filter_value_minggu" id="filterMinggu" onchange="updateActualValue()" value="{{ $tipeFilter == 'minggu' ? $filterValue : now()->format('Y-\WW') }}" class="form-control" style="display: {{ $tipeFilter == 'minggu' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
-                        <input type="month" name="filter_value_bulan" id="filterBulan" onchange="updateActualValue()" value="{{ $tipeFilter == 'bulan' ? $filterValue : now()->format('Y-m') }}" class="form-control" style="display: {{ $tipeFilter == 'bulan' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
+                        <label class="form-label">Periode</label>
+                        <input type="date" name="filter_value_hari" id="filterHari" onchange="updateActualValue()" value="{{ $tipeFilter == 'hari' ? $filterValue : now()->format('Y-m-d') }}" class="form-control" style="display: {{ $tipeFilter == 'hari' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
+                        <input type="week" name="filter_value_minggu" id="filterMinggu" onchange="updateActualValue()" value="{{ $tipeFilter == 'minggu' ? $filterValue : now()->format('Y-\WW') }}" class="form-control" style="display: {{ $tipeFilter == 'minggu' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
+                        <input type="month" name="filter_value_bulan" id="filterBulan" onchange="updateActualValue()" value="{{ $tipeFilter == 'bulan' ? $filterValue : now()->format('Y-m') }}" class="form-control" style="display: {{ $tipeFilter == 'bulan' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
                         
                         <!-- Hidden input to hold the actual submitted value -->
                         <input type="hidden" name="filter_value" id="actualFilterValue" value="{{ $filterValue }}">
                     </div>
 
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+                    <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.58rem 1.25rem; font-size: 0.875rem;">
                             <i class="ph ph-funnel"></i> Tampilkan
                         </button>
-                        <button type="button" onclick="cetakLaporan()" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.875rem; border-color: #059669; color: #059669;">
+                        <button type="button" onclick="cetakLaporan()" class="btn btn-outline" style="padding: 0.58rem 1.25rem; font-size: 0.875rem;">
                             <i class="ph ph-printer"></i> Cetak PDF
                         </button>
                         @if($pesertaId == 'semua')
-                        <button type="button" onclick="cetakLaporan('semua_kegiatan')" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.875rem; border-color: #1D4ED8; color: #1D4ED8;" title="Cetak laporan lengkap beserta kegiatan seluruh siswa">
+                        <button type="button" onclick="cetakLaporan('semua_kegiatan')" class="btn btn-outline" style="padding: 0.58rem 1.25rem; font-size: 0.875rem; border-color: rgba(56, 189, 248, 0.45); color: #bae6fd;" title="Cetak laporan lengkap beserta kegiatan seluruh siswa">
                             <i class="ph ph-file-text"></i> Cetak Lengkap Semua
                         </button>
                         @endif
@@ -78,9 +78,9 @@
             </div>
 
             {{-- Tabel Rekap Laporan --}}
-            <div class="card" style="padding: 0; overflow: hidden;">
-                <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
-                    <h3 class="font-bold" style="font-size: 1rem;">
+            <div class="modern-card p-0" style="overflow: hidden;">
+                <div class="glass-card-header">
+                    <h3 class="font-bold">
                         Rekap Kehadiran — 
                         @if($tipeFilter == 'hari')
                             {{ \Carbon\Carbon::parse($filterValue)->locale('id')->isoFormat('D MMMM YYYY') }}
@@ -99,11 +99,11 @@
                                 <th>No</th>
                                 <th>Peserta</th>
                                 <th>Divisi</th>
-                                <th style="text-align: center; color: #059669;">Hadir</th>
-                                <th style="text-align: center; color: #d97706;">Terlambat</th>
-                                <th style="text-align: center; color: #0284c7;">Izin</th>
-                                <th style="text-align: center; color: #DC2626;">Sakit</th>
-                                <th style="text-align: center; color: #e11d48;">Alpa</th>
+                                <th style="text-align: center; color: #6ee7b7 !important;">Hadir</th>
+                                <th style="text-align: center; color: #fde68a !important;">Terlambat</th>
+                                <th style="text-align: center; color: #7dd3fc !important;">Izin</th>
+                                <th style="text-align: center; color: #fca5a5 !important;">Sakit</th>
+                                <th style="text-align: center; color: #fda4af !important;">Alpa</th>
                                 <th style="text-align: center;">% Kehadiran</th>
                                 <th style="text-align: center;">Aksi</th>
                             </tr>
@@ -115,41 +115,41 @@
                                 $persen = $item['total'] > 0
                                     ? round(($jumlahHadir / $item['total']) * 100)
                                     : 0;
-                                $warnaBar = $persen >= 80 ? '#22c55e' : ($persen >= 60 ? '#f59e0b' : '#ef4444');
+                                $warnaBar = $persen >= 80 ? '#34d399' : ($persen >= 60 ? '#fbbf24' : '#f87171');
                             @endphp
                             <tr>
-                                <td style="color: #94A3B8; font-size: 0.8rem;">{{ $i + 1 }}</td>
+                                <td style="color: var(--text-muted); font-size: 0.8rem;">{{ $i + 1 }}</td>
                                 <td>
-                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                        <div style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #1D4ED8, #3B82F6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">
+                                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                                        <div class="user-avatar-chip">
                                             {{ substr($item['peserta']->name, 0, 1) }}
                                         </div>
                                         <div>
-                                            <div class="font-semibold" style="font-size: 0.875rem;">{{ $item['peserta']->name }}</div>
+                                            <div class="font-semibold" style="font-size: 0.875rem; color: #ffffff;">{{ $item['peserta']->name }}</div>
                                             <div class="text-secondary" style="font-size: 0.72rem;">{{ $item['peserta']->nis_nim }}</div>
                                         </div>
                                     </div>
                                 </td>
-                                <td style="font-size: 0.82rem; color: #475569;">{{ $item['peserta']->divisi ?? '-' }}</td>
+                                <td style="font-size: 0.82rem;">{{ $item['peserta']->divisi ?? '-' }}</td>
                                 <td style="text-align: center;">
-                                    <span style="font-weight: 700; color: #059669; font-size: 1rem;">{{ $item['hadir'] }}</span>
+                                    <span style="font-weight: 700; color: #6ee7b7; font-size: 1rem;">{{ $item['hadir'] }}</span>
                                 </td>
                                 <td style="text-align: center;">
-                                    <span style="font-weight: 700; color: #d97706; font-size: 1rem;">{{ $item['terlambat'] }}</span>
+                                    <span style="font-weight: 700; color: #fde68a; font-size: 1rem;">{{ $item['terlambat'] }}</span>
                                 </td>
                                 <td style="text-align: center;">
-                                    <span style="font-weight: 700; color: #0284c7; font-size: 1rem;">{{ $item['izin'] }}</span>
+                                    <span style="font-weight: 700; color: #7dd3fc; font-size: 1rem;">{{ $item['izin'] }}</span>
                                 </td>
                                 <td style="text-align: center;">
-                                    <span style="font-weight: 700; color: #DC2626; font-size: 1rem;">{{ $item['sakit'] }}</span>
+                                    <span style="font-weight: 700; color: #fca5a5; font-size: 1rem;">{{ $item['sakit'] }}</span>
                                 </td>
                                 <td style="text-align: center;">
-                                    <span style="font-weight: 700; color: #e11d48; font-size: 1rem;">{{ $item['tidak_hadir'] + $item['alpa'] }}</span>
+                                    <span style="font-weight: 700; color: #fda4af; font-size: 1rem;">{{ $item['tidak_hadir'] + $item['alpa'] }}</span>
                                 </td>
                                 <td style="text-align: center;">
                                     <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
-                                        <div style="width: 60px; height: 6px; background: #E2E8F0; border-radius: 3px; overflow: hidden;">
-                                            <div style="height: 100%; width: {{ $persen }}%; background: {{ $warnaBar }}; border-radius: 3px;"></div>
+                                        <div style="width: 60px; height: 6px; background: rgba(255,255,255,0.16); border-radius: 9999px; overflow: hidden;">
+                                            <div style="height: 100%; width: {{ $persen }}%; background: {{ $warnaBar }}; border-radius: 9999px;"></div>
                                         </div>
                                         <span style="font-weight: 700; font-size: 0.82rem; color: {{ $warnaBar }};">{{ $persen }}%</span>
                                     </div>
@@ -157,8 +157,7 @@
                                 <td style="text-align: center;">
                                     <a href="{{ route('admin.laporan.cetak', ['tipe_filter' => $tipeFilter, 'filter_value' => $filterValue, 'peserta_id' => $item['peserta']->id]) }}" 
                                        target="_blank" 
-                                       class="btn btn-sm" 
-                                       style="padding: 0.35rem 0.75rem; font-size: 0.75rem; background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;"
+                                       class="btn btn-outline btn-glass-sm"
                                        title="Cetak Laporan Lengkap dengan Kegiatan">
                                         <i class="ph ph-printer"></i> Cetak Kegiatan
                                     </a>
@@ -167,7 +166,7 @@
                             @empty
                             <tr>
                                 <td colspan="10" class="text-center text-secondary" style="padding: 2.5rem;">
-                                    <i class="ph ph-chart-bar" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; opacity: 0.3;"></i>
+                                    <i class="ph ph-chart-bar" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; color: #a7f3d0; opacity: 0.9;"></i>
                                     Tidak ada data peserta untuk ditampilkan.
                                 </td>
                             </tr>
@@ -179,14 +178,14 @@
 
             {{-- Detail Rincian Harian & Laporan Kegiatan Siswa jika filter per peserta --}}
             @if($pesertaId !== 'semua' && count($data) > 0)
-            <div class="card mt-4" style="padding: 0; overflow: hidden;">
-                <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; background: #F8FAFC;">
+            <div class="modern-card p-0 mt-4" style="overflow: hidden;">
+                <div class="glass-card-header">
                     <div>
-                        <h3 class="font-bold" style="font-size: 1rem; color: #1E293B; display: flex; align-items: center; gap: 0.5rem;">
-                            <i class="ph ph-notebook" style="color: #059669; font-size: 1.2rem;"></i> 
+                        <h3 class="font-bold">
+                            <i class="ph ph-notebook" style="color: var(--mint); font-size: 1.2rem;"></i> 
                             Rincian Kehadiran & Laporan Kegiatan: {{ $data[0]['peserta']->name }}
                         </h3>
-                        <p style="margin: 0.25rem 0 0; font-size: 0.8rem; color: #64748B;">
+                        <p>
                             Periode: 
                             @if($tipeFilter == 'hari')
                                 {{ \Carbon\Carbon::parse($filterValue)->locale('id')->isoFormat('D MMMM YYYY') }}
@@ -199,8 +198,7 @@
                     </div>
                     <a href="{{ route('admin.laporan.cetak', ['tipe_filter' => $tipeFilter, 'filter_value' => $filterValue, 'peserta_id' => $data[0]['peserta']->id]) }}" 
                        target="_blank" 
-                       class="btn btn-sm btn-primary" 
-                       style="padding: 0.45rem 1rem; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; background: #059669; border: none;">
+                       class="btn btn-primary btn-glass-sm">
                         <i class="ph ph-printer"></i> Cetak Laporan Kegiatan
                     </a>
                 </div>
@@ -219,8 +217,8 @@
                         <tbody>
                             @forelse($data[0]['detail_absensi'] as $idx => $r)
                             <tr>
-                                <td style="color: #94A3B8; font-size: 0.8rem;">{{ $idx + 1 }}</td>
-                                <td style="font-weight: 600; font-size: 0.85rem; color: #1E293B;">
+                                <td style="color: var(--text-muted); font-size: 0.8rem;">{{ $idx + 1 }}</td>
+                                <td style="font-weight: 600; font-size: 0.85rem; color: #ffffff;">
                                     {{ \Carbon\Carbon::parse($r->tanggal)->locale('id')->isoFormat('dddd, DD MMM Y') }}
                                 </td>
                                 <td style="text-align: center;">
@@ -233,25 +231,25 @@
                                     @elseif($r->status == 'sakit')
                                         <span class="badge badge-danger">Sakit</span>
                                     @elseif($r->status == 'alpa' || $r->status == 'tidak_hadir')
-                                        <span class="badge" style="background:#FEE2E2; color:#EF4444; border: 1px solid #FCA5A5;">Alpa</span>
+                                        <span class="badge badge-danger">Alpa</span>
                                     @else
-                                        <span class="badge">{{ ucfirst($r->status) }}</span>
+                                        <span class="badge badge-gray">{{ ucfirst($r->status) }}</span>
                                     @endif
                                 </td>
-                                <td style="text-align: center; color: #64748B; font-size: 0.85rem;">
+                                <td style="text-align: center; font-size: 0.85rem;">
                                     {{ $r->jam_masuk ? date('H:i', strtotime($r->jam_masuk)) . ' WIB' : '--:--' }}
                                 </td>
-                                <td style="text-align: center; color: #64748B; font-size: 0.85rem;">
+                                <td style="text-align: center; font-size: 0.85rem;">
                                     {{ $r->jam_pulang ? date('H:i', strtotime($r->jam_pulang)) . ' WIB' : '--:--' }}
                                 </td>
-                                <td style="font-size: 0.85rem; color: #334155; line-height: 1.5; white-space: pre-wrap;">
+                                <td style="font-size: 0.85rem; line-height: 1.5; white-space: pre-wrap;">
                                     {{ $r->keterangan ?: '-' }}
                                 </td>
                             </tr>
                             @empty
                             <tr>
                                 <td colspan="6" class="text-center text-secondary" style="padding: 2.5rem;">
-                                    <i class="ph ph-calendar-blank" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; opacity: 0.3;"></i>
+                                    <i class="ph ph-calendar-blank" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; color: #a7f3d0; opacity: 0.9;"></i>
                                     Tidak ada data kehadiran dan laporan kegiatan pada periode ini.
                                 </td>
                             </tr>

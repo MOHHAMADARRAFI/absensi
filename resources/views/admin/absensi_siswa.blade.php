@@ -6,26 +6,37 @@
 <style>
     .absensi-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
         gap: 1.5rem;
     }
     
     .absensi-card {
-        background: white;
-        border-radius: 16px;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        background: linear-gradient(145deg, rgba(6, 78, 59, 0.56) 0%, rgba(2, 44, 34, 0.72) 100%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+        box-shadow: var(--glass-shadow), var(--glass-highlight);
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        transition: all var(--transition);
+    }
+
+    .absensi-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(167, 243, 208, 0.44);
+        box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
     }
     
     .absensi-card-header {
         padding: 1.25rem 1.5rem;
-        border-bottom: 1px dashed #E2E8F0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
+        gap: 0.75rem;
     }
     
     .student-info {
@@ -35,11 +46,12 @@
     }
     
     .student-avatar {
-        width: 40px;
-        height: 40px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #1D4ED8, #3B82F6);
-        color: white;
+        background: linear-gradient(135deg, #10b981, #047857);
+        border: 1px solid rgba(167, 243, 208, 0.4);
+        color: #ffffff;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -63,47 +75,48 @@
     
     .time-box {
         flex: 1;
-        background: #F8FAFC;
-        border: 1px solid #F1F5F9;
-        border-radius: 8px;
+        background: rgba(2, 44, 34, 0.36);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
         padding: 0.75rem;
         text-align: center;
     }
     
     .time-box span {
         display: block;
-        font-size: 0.7rem;
-        color: #64748B;
+        font-size: 0.72rem;
+        color: #a7f3d0;
         font-weight: 700;
         text-transform: uppercase;
         margin-bottom: 0.25rem;
+        opacity: 1;
     }
     
     .time-box strong {
-        font-size: 1.1rem;
-        color: #1E293B;
+        font-size: 1.05rem;
+        color: #ffffff;
     }
     
     .report-box {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
+        background: rgba(2, 44, 34, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
         padding: 1rem;
     }
     
     .report-title {
         font-size: 0.8rem;
         font-weight: 700;
-        color: #475569;
+        color: var(--mint-soft);
         margin-bottom: 0.5rem;
         display: flex;
         align-items: center;
-        gap: 0.25rem;
+        gap: 0.35rem;
     }
     
     .report-content {
         font-size: 0.9rem;
-        color: #334155;
+        color: var(--text-soft);
         line-height: 1.5;
         word-wrap: break-word;
         overflow-wrap: break-word;
@@ -118,10 +131,10 @@
     
     .photo-item {
         flex: 1;
-        border-radius: 8px;
+        border-radius: 10px;
         overflow: hidden;
-        border: 1px solid #E2E8F0;
-        background: #F8FAFC;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(2, 44, 34, 0.34);
         text-align: center;
     }
     
@@ -139,56 +152,53 @@
     }
     
     .photo-label {
-        font-size: 0.7rem;
+        font-size: 0.72rem;
         font-weight: 600;
-        color: #64748B;
-        padding: 0.25rem 0;
-        border-bottom: 1px solid #E2E8F0;
-        background: white;
+        color: var(--mint-soft);
+        padding: 0.3rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.08);
     }
     
-    /* Image Modal Styles */
-    .img-modal-overlay {
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(15, 23, 42, 0.8);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 10000;
-        backdrop-filter: blur(4px);
-    }
-    .img-modal-overlay.active { display: flex; }
+    /* Image Modal */
     .img-modal {
-        background: white;
-        border-radius: 12px;
-        padding: 0.5rem;
+        background: linear-gradient(145deg, rgba(8, 62, 48, 0.9), rgba(3, 35, 27, 0.95));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 16px;
+        padding: 0.65rem;
         max-width: 90vw;
         max-height: 90vh;
         position: relative;
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
     }
     .img-modal img {
         max-width: 100%;
-        max-height: calc(90vh - 1rem);
-        border-radius: 8px;
+        max-height: calc(90vh - 1.5rem);
+        border-radius: 10px;
         display: block;
     }
     .img-modal-close {
         position: absolute;
-        top: -1.5rem;
-        right: -1.5rem;
-        background: white;
-        border: none;
-        width: 32px;
-        height: 32px;
+        top: 0.9rem;
+        right: 0.9rem;
+        background: rgba(2, 44, 34, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        font-size: 1.2rem;
-        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-        color: #0F172A;
+        font-size: 1.15rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        color: #ffffff;
+        transition: all var(--transition);
+    }
+    .img-modal-close:hover {
+        background: #ef4444;
     }
     
     @media (max-width: 768px) {
@@ -213,7 +223,7 @@
                 </button>
                 <div>
                     <div class="student-eyebrow">Real-time</div>
-                    <h1 style="font-size: 1.25rem; font-weight: 800; color: #1E293B; letter-spacing: -0.02em;">Absensi Siswa</h1>
+                    <h1>Absensi Siswa</h1>
                 </div>
             </div>
             <div class="student-date">
@@ -225,7 +235,7 @@
         <div class="student-content">
             
             <div class="mb-4 d-flex justify-content-between align-items-center">
-                <h2 style="font-size: 1.1rem; font-weight: 700; color: #1E293B;">
+                <h2 class="section-title mb-0">
                     Data Kehadiran Hari Ini
                 </h2>
                 <span class="badge badge-info">{{ $absensi->count() }} Data</span>
@@ -233,9 +243,9 @@
 
             @if($absensi->isEmpty())
                 <div class="modern-card text-center py-5">
-                    <i class="ph ph-clock-dashed mb-3" style="font-size: 3rem; color: #94A3B8;"></i>
-                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #1E293B;">Belum Ada Data</h3>
-                    <p style="color: #64748B;">Belum ada siswa yang melakukan absensi hari ini.</p>
+                    <i class="ph ph-clock-dashed mb-3" style="font-size: 3rem; color: #a7f3d0; opacity: 0.92;"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #ffffff;">Belum Ada Data</h3>
+                    <p style="color: rgba(255, 255, 255, 0.88);">Belum ada siswa yang melakukan absensi hari ini.</p>
                 </div>
             @else
                 <div class="absensi-grid">
@@ -247,8 +257,8 @@
                                     {{ substr($absen->user->name, 0, 1) }}
                                 </div>
                                 <div>
-                                    <div class="font-bold" style="font-size: 0.95rem; color: #1E293B;">{{ $absen->user->name }}</div>
-                                    <div style="font-size: 0.8rem; color: #64748B;">{{ $absen->user->divisi ?? 'Belum ada divisi' }} &bull; {{ $absen->user->nis_nim }}</div>
+                                    <div class="font-bold" style="font-size: 0.95rem; color: #ffffff;">{{ $absen->user->name }}</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">{{ $absen->user->divisi ?? 'Belum ada divisi' }} &bull; {{ $absen->user->nis_nim }}</div>
                                 </div>
                             </div>
                             <div>
@@ -261,9 +271,9 @@
                                 @elseif($absen->status == 'sakit')
                                     <span class="badge badge-danger">Sakit</span>
                                 @elseif($absen->status == 'tidak_hadir' || $absen->status == 'alpa')
-                                    <span class="badge" style="background:#FEE2E2; color:#EF4444; border: 1px solid #FCA5A5;">Tidak Hadir</span>
+                                    <span class="badge badge-danger">Tidak Hadir</span>
                                 @else
-                                    <span class="badge" style="background:#F1F5F9; color:#64748B; border: 1px solid #E2E8F0;">{{ ucfirst($absen->status) }}</span>
+                                    <span class="badge badge-gray">{{ ucfirst($absen->status) }}</span>
                                 @endif
                             </div>
                         </div>
@@ -285,16 +295,16 @@
                             <div class="report-box">
                                 <div class="report-title">
                                     @if(in_array($absen->status, ['hadir', 'terlambat']))
-                                        <i class="ph ph-notebook" style="color: #059669;"></i> Laporan Kegiatan
+                                        <i class="ph ph-notebook" style="color: #6ee7b7;"></i> Laporan Kegiatan
                                     @else
-                                        <i class="ph ph-info" style="color: #D97706;"></i> Keterangan
+                                        <i class="ph ph-info" style="color: #fde68a;"></i> Keterangan
                                     @endif
                                 </div>
                                 <div class="report-content">
                                     @if($absen->keterangan)
                                         {{ $absen->keterangan }}
                                     @else
-                                        <span style="font-style: italic; color: #94A3B8;">Belum ada keterangan/laporan.</span>
+                                        <span style="font-style: italic; color: var(--text-muted);">Belum ada keterangan/laporan.</span>
                                     @endif
                                 </div>
                             </div>
@@ -307,9 +317,9 @@
                                     @if(Storage::disk('public')->exists($absen->foto_masuk))
                                         <img src="{{ asset('storage/' . $absen->foto_masuk) }}" alt="Foto Masuk" onclick="openImgModal(this.src)">
                                     @else
-                                        <div style="font-size: 0.72rem; color: #64748b; background: #f8fafc; padding: 12px 6px; border-radius: 6px; text-align: center; border: 1px dashed #cbd5e1;">
-                                            <i class="ph ph-image-broken" style="font-size: 1.25rem; display: block; margin-bottom: 2px; color: #94a3b8;"></i>
-                                            Foto dibersihkan<br><span style="font-size: 0.68rem; color: #94a3b8;">(retensi > 7 hari)</span>
+                                        <div style="font-size: 0.74rem; color: rgba(255, 255, 255, 0.88); background: rgba(2, 44, 34, 0.45); padding: 12px 6px; border-radius: 6px; text-align: center; border: 1px dashed rgba(255,255,255,0.28);">
+                                            <i class="ph ph-image-broken" style="font-size: 1.25rem; display: block; margin-bottom: 2px; color: #a7f3d0; opacity: 0.92;"></i>
+                                            Foto telah dibersihkan otomatis<br><span style="font-size: 0.68rem;">(retensi > 7 hari)</span>
                                         </div>
                                     @endif
                                 </div>
@@ -321,9 +331,9 @@
                                     @if(Storage::disk('public')->exists($absen->foto_pulang))
                                         <img src="{{ asset('storage/' . $absen->foto_pulang) }}" alt="Foto Pulang" onclick="openImgModal(this.src)">
                                     @else
-                                        <div style="font-size: 0.72rem; color: #64748b; background: #f8fafc; padding: 12px 6px; border-radius: 6px; text-align: center; border: 1px dashed #cbd5e1;">
-                                            <i class="ph ph-image-broken" style="font-size: 1.25rem; display: block; margin-bottom: 2px; color: #94a3b8;"></i>
-                                            Foto dibersihkan<br><span style="font-size: 0.68rem; color: #94a3b8;">(retensi > 7 hari)</span>
+                                        <div style="font-size: 0.74rem; color: rgba(255, 255, 255, 0.88); background: rgba(2, 44, 34, 0.45); padding: 12px 6px; border-radius: 6px; text-align: center; border: 1px dashed rgba(255,255,255,0.28);">
+                                            <i class="ph ph-image-broken" style="font-size: 1.25rem; display: block; margin-bottom: 2px; color: #a7f3d0; opacity: 0.92;"></i>
+                                            Foto telah dibersihkan otomatis<br><span style="font-size: 0.68rem;">(retensi > 7 hari)</span>
                                         </div>
                                     @endif
                                 </div>

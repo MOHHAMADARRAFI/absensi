@@ -16,7 +16,7 @@
                 </button>
                 <div>
                     <div class="student-eyebrow">Manajemen</div>
-                    <h1 style="font-size: 1.25rem; font-weight: 800; color: #1E293B; letter-spacing: -0.02em;">Pengajuan Izin / Sakit</h1>
+                    <h1>Pengajuan Izin / Sakit</h1>
                 </div>
             </div>
             <div class="student-date">
@@ -28,15 +28,15 @@
         <div class="student-content">
 
             @if(session('success'))
-            <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 0.875rem 1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; color: #166534;">
+            <div class="alert alert-success mb-4">
                 <i class="ph ph-check-circle"></i>
                 {{ session('success') }}
             </div>
             @endif
 
-            <div class="card" style="padding: 0; overflow: hidden;">
-                <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
-                    <h3 class="font-bold" style="font-size: 1rem;">Daftar Pengajuan</h3>
+            <div class="modern-card p-0" style="overflow: hidden;">
+                <div class="glass-card-header">
+                    <h3 class="font-bold">Daftar Pengajuan</h3>
                     @php
                         $menunggu = $pengajuan->where('status', 'menunggu')->count();
                     @endphp
@@ -64,12 +64,12 @@
                             @forelse($pengajuan as $p)
                             <tr>
                                 <td>
-                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                        <div style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #1D4ED8, #3B82F6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">
+                                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                                        <div class="user-avatar-chip">
                                             {{ substr($p->user->name, 0, 1) }}
                                         </div>
                                         <div>
-                                            <div class="font-semibold" style="font-size: 0.875rem;">{{ $p->user->name }}</div>
+                                            <div class="font-semibold" style="font-size: 0.875rem; color: #ffffff;">{{ $p->user->name }}</div>
                                             <div class="text-secondary" style="font-size: 0.72rem;">{{ $p->user->nis_nim }}</div>
                                         </div>
                                     </div>
@@ -90,7 +90,7 @@
                                     @endif
                                 </td>
                                 <td style="font-size: 0.82rem; max-width: 200px;">
-                                    <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;"
+                                    <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; color: #ffffff;"
                                         title="{{ $p->alasan }}">
                                         {{ $p->alasan }}
                                     </div>
@@ -101,7 +101,7 @@
                                 <td>
                                     @if($p->bukti_dokumen)
                                         <a href="{{ asset('storage/' . $p->bukti_dokumen) }}" target="_blank"
-                                            style="color: var(--primary); font-size: 0.8rem; display: flex; align-items: center; gap: 0.25rem;">
+                                            style="color: var(--mint); font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem;">
                                             <i class="ph ph-file"></i> Lihat
                                         </a>
                                     @else
@@ -119,12 +119,11 @@
                                 </td>
                                 <td>
                                     @if($p->status == 'menunggu')
-                                    <div style="display: flex; gap: 0.4rem;">
+                                    <div style="display: flex; gap: 0.45rem;">
                                         <form action="{{ route('admin.pengajuan.update', $p->id) }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="status" value="disetujui">
-                                            <button type="submit" class="btn btn-success"
-                                                style="padding: 0.35rem 0.65rem; font-size: 0.78rem; gap: 0.3rem;"
+                                            <button type="submit" class="btn btn-success btn-glass-sm"
                                                 onclick="return confirm('Setujui pengajuan {{ $p->jenis }} dari {{ $p->user->name }}?')">
                                                 <i class="ph ph-check"></i> Setujui
                                             </button>
@@ -132,8 +131,7 @@
                                         <form action="{{ route('admin.pengajuan.update', $p->id) }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="status" value="ditolak">
-                                            <button type="submit" class="btn btn-danger"
-                                                style="padding: 0.35rem 0.65rem; font-size: 0.78rem; gap: 0.3rem;"
+                                            <button type="submit" class="btn btn-danger btn-glass-sm"
                                                 onclick="return confirm('Tolak pengajuan {{ $p->jenis }} dari {{ $p->user->name }}?')">
                                                 <i class="ph ph-x"></i> Tolak
                                             </button>
@@ -147,7 +145,7 @@
                             @empty
                             <tr>
                                 <td colspan="7" class="text-center text-secondary" style="padding: 2.5rem;">
-                                    <i class="ph ph-envelope-open" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; opacity: 0.3;"></i>
+                                    <i class="ph ph-envelope-open" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; color: #a7f3d0; opacity: 0.9;"></i>
                                     Belum ada pengajuan masuk.
                                 </td>
                             </tr>

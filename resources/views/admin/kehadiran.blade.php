@@ -16,7 +16,7 @@
                 </button>
                 <div>
                     <div class="student-eyebrow">Manajemen</div>
-                    <h1 style="font-size: 1.25rem; font-weight: 800; color: #1E293B; letter-spacing: -0.02em;">Manajemen Kehadiran</h1>
+                    <h1>Manajemen Kehadiran</h1>
                 </div>
             </div>
             <div class="student-date">
@@ -27,17 +27,17 @@
 
         <div class="student-content">
             {{-- Filter Laporan --}}
-            <div class="card mb-4" style="padding: 1.25rem 1.5rem;">
+            <div class="modern-card mb-4" style="padding: 1.25rem 1.5rem;">
                 <form method="GET" action="{{ route('admin.kehadiran') }}"
                     style="display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap;">
                     
                     <div>
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #475569; margin-bottom: 0.5rem;">Tanggal</label>
-                        <input type="date" name="tanggal" value="{{ $tanggal }}" class="form-control" style="width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
+                        <label class="form-label">Tanggal</label>
+                        <input type="date" name="tanggal" value="{{ $tanggal }}" class="form-control" style="width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
                     </div>
 
                     <div>
-                        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.58rem 1.25rem; font-size: 0.875rem;">
                             <i class="ph ph-funnel"></i> Tampilkan
                         </button>
                     </div>
@@ -45,14 +45,15 @@
             </div>
 
             @if(session('success'))
-            <div class="alert alert-success" style="background: #D1FAE5; color: #065F46; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+            <div class="alert alert-success mb-4">
+                <i class="ph ph-check-circle"></i>
                 {{ session('success') }}
             </div>
             @endif
 
-            <div class="card" style="padding: 0; overflow: hidden;">
-                <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
-                    <h3 class="font-bold" style="font-size: 1rem;">
+            <div class="modern-card p-0" style="overflow: hidden;">
+                <div class="glass-card-header">
+                    <h3 class="font-bold">
                         Data Kehadiran — {{ \Carbon\Carbon::parse($tanggal)->locale('id')->isoFormat('D MMMM YYYY') }}
                     </h3>
                     <span class="badge badge-info">{{ count($absensi) }} peserta</span>
@@ -73,17 +74,17 @@
                             @forelse($absensi as $absen)
                             <tr>
                                 <td>
-                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                        <div style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #1D4ED8, #3B82F6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">
+                                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                                        <div class="user-avatar-chip">
                                             {{ substr($absen->user->name, 0, 1) }}
                                         </div>
                                         <div>
-                                            <div class="font-semibold" style="font-size: 0.875rem;">{{ $absen->user->name }}</div>
+                                            <div class="font-semibold" style="font-size: 0.875rem; color: #ffffff;">{{ $absen->user->name }}</div>
                                             <div class="text-secondary" style="font-size: 0.72rem;">{{ $absen->user->nis_nim }}</div>
                                         </div>
                                     </div>
                                 </td>
-                                <td style="font-weight: 600; font-size: 0.875rem;">
+                                <td style="font-weight: 600; font-size: 0.875rem; color: #ffffff;">
                                     {{ $absen->jam_masuk ? date('H:i', strtotime($absen->jam_masuk)) : '-' }}
                                 </td>
                                 <td style="font-size: 0.875rem;">
@@ -99,24 +100,24 @@
                                     @elseif($absen->status == 'sakit')
                                         <span class="badge badge-danger">Sakit</span>
                                     @elseif($absen->status == 'tidak_hadir' || $absen->status == 'alpa')
-                                        <span class="badge" style="background:#FEE2E2; color:#EF4444; border: 1px solid #FCA5A5;">Tidak Hadir</span>
+                                        <span class="badge badge-danger">Tidak Hadir</span>
                                     @else
-                                        <span class="badge" style="background:#F1F5F9; color:#64748B; border: 1px solid #E2E8F0;">{{ ucfirst($absen->status) }}</span>
+                                        <span class="badge badge-gray">{{ ucfirst($absen->status) }}</span>
                                     @endif
                                 </td>
-                                <td style="font-size: 0.875rem; color: #475569; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <td style="font-size: 0.875rem; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                     {{ $absen->keterangan ?: '-' }}
                                 </td>
                                 <td>
-                                    <a href="{{ route('admin.kehadiran.edit', $absen->id) }}" class="btn btn-primary" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;">
-                                        Edit
+                                    <a href="{{ route('admin.kehadiran.edit', $absen->id) }}" class="btn btn-primary btn-glass-sm">
+                                        <i class="ph ph-pencil-simple"></i> Edit
                                     </a>
                                 </td>
                             </tr>
                             @empty
                             <tr>
                                 <td colspan="6" class="text-center text-secondary" style="padding: 2.5rem;">
-                                    <i class="ph ph-calendar-blank" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; opacity: 0.3;"></i>
+                                    <i class="ph ph-calendar-blank" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; color: #a7f3d0; opacity: 0.9;"></i>
                                     Tidak ada data presensi pada tanggal ini.
                                 </td>
                             </tr>

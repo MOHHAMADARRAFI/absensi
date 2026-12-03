@@ -99,7 +99,7 @@
                     </div>
                 </div>
                 <div class="hero-illustration">
-                    <img src="{{ asset('img/hero-illustration.jpg') }}" alt="Ilustrasi Peserta PKL">
+                    <img src="{{ asset('img/hro.png') }}" alt="Ilustrasi Peserta PKL Kecamatan Cikampek">
                 </div>
             </div>
 

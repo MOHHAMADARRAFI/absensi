@@ -16,7 +16,7 @@
                 </button>
                 <div>
                     <div class="student-eyebrow">Data Log</div>
-                    <h1 style="font-size: 1.25rem; font-weight: 800; color: #1E293B; letter-spacing: -0.02em;">Laporan Presensi Pribadi</h1>
+                    <h1>Laporan Presensi Pribadi</h1>
                 </div>
             </div>
             <div class="student-date">
@@ -28,13 +28,13 @@
         <div class="student-content">
 
             {{-- Filter Laporan --}}
-            <div class="card mb-4" style="padding: 1.25rem 1.5rem;">
+            <div class="modern-card mb-4" style="padding: 1.25rem 1.5rem;">
                 <form method="GET" action="{{ route('peserta.laporan') }}"
                     style="display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap;">
                     
                     <div>
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #475569; margin-bottom: 0.5rem;">Tipe Filter</label>
-                        <select name="tipe_filter" id="tipeFilter" class="form-control" style="width: auto; min-width: 150px; padding: 0.5rem 0.875rem;" onchange="changeFilterInput()">
+                        <label class="form-label">Tipe Filter</label>
+                        <select name="tipe_filter" id="tipeFilter" class="form-control" style="width: auto; min-width: 150px; padding: 0.55rem 0.9rem;" onchange="changeFilterInput()">
                             <option value="hari" {{ $tipeFilter == 'hari' ? 'selected' : '' }}>Per Hari</option>
                             <option value="minggu" {{ $tipeFilter == 'minggu' ? 'selected' : '' }}>Per Minggu</option>
                             <option value="bulan" {{ $tipeFilter == 'bulan' ? 'selected' : '' }}>Per Bulan</option>
@@ -42,19 +42,19 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #475569; margin-bottom: 0.5rem;">Periode</label>
-                        <input type="date" name="filter_value_hari" id="filterHari" value="{{ $tipeFilter == 'hari' ? $filterValue : now()->format('Y-m-d') }}" class="form-control" style="display: {{ $tipeFilter == 'hari' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
-                        <input type="week" name="filter_value_minggu" id="filterMinggu" value="{{ $tipeFilter == 'minggu' ? $filterValue : now()->format('Y-\WW') }}" class="form-control" style="display: {{ $tipeFilter == 'minggu' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
-                        <input type="month" name="filter_value_bulan" id="filterBulan" value="{{ $tipeFilter == 'bulan' ? $filterValue : now()->format('Y-m') }}" class="form-control" style="display: {{ $tipeFilter == 'bulan' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.5rem 0.875rem;">
+                        <label class="form-label">Periode</label>
+                        <input type="date" name="filter_value_hari" id="filterHari" value="{{ $tipeFilter == 'hari' ? $filterValue : now()->format('Y-m-d') }}" class="form-control" style="display: {{ $tipeFilter == 'hari' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
+                        <input type="week" name="filter_value_minggu" id="filterMinggu" value="{{ $tipeFilter == 'minggu' ? $filterValue : now()->format('Y-\WW') }}" class="form-control" style="display: {{ $tipeFilter == 'minggu' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
+                        <input type="month" name="filter_value_bulan" id="filterBulan" value="{{ $tipeFilter == 'bulan' ? $filterValue : now()->format('Y-m') }}" class="form-control" style="display: {{ $tipeFilter == 'bulan' ? 'block' : 'none' }}; width: auto; min-width: 180px; padding: 0.55rem 0.9rem;">
                         
                         <input type="hidden" name="filter_value" id="actualFilterValue" value="{{ $filterValue }}">
                     </div>
 
-                    <div style="display: flex; gap: 0.5rem;">
-                        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;" onclick="updateActualValue()">
+                    <div style="display: flex; gap: 0.6rem;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.58rem 1.25rem; font-size: 0.875rem;" onclick="updateActualValue()">
                             <i class="ph ph-funnel"></i> Tampilkan
                         </button>
-                        <a href="{{ route('peserta.laporan.cetak', ['tipe_filter' => $tipeFilter, 'filter_value' => $filterValue]) }}" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.875rem; border-color: #059669; color: #059669;">
+                        <a href="{{ route('peserta.laporan.cetak', ['tipe_filter' => $tipeFilter, 'filter_value' => $filterValue]) }}" target="_blank" class="btn btn-outline" style="padding: 0.58rem 1.25rem; font-size: 0.875rem;">
                             <i class="ph ph-printer"></i> Cetak PDF
                         </a>
                     </div>
@@ -64,39 +64,39 @@
             <div class="dash-grid" style="margin-bottom: 1.5rem;">
                 <div class="modern-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <h4 style="font-size: 0.85rem; color: #64748B; font-weight: 600;">Total Kehadiran</h4>
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #D1FAE5; display: flex; align-items: center; justify-content: center; color: #059669;">
+                        <h4 class="stat-label-text">Total Kehadiran</h4>
+                        <div class="stat-icon-orb green" style="width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem;">
                             <i class="ph ph-check-circle"></i>
                         </div>
                     </div>
-                    <div style="font-size: 1.75rem; font-weight: 800; color: #1E293B;">{{ $data['hadir'] + $data['terlambat'] }} <span style="font-size: 0.85rem; font-weight: 600; color: #94A3B8;">Hari</span></div>
+                    <div class="stat-value">{{ $data['hadir'] + $data['terlambat'] }} <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Hari</span></div>
                 </div>
 
                 <div class="modern-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <h4 style="font-size: 0.85rem; color: #64748B; font-weight: 600;">Total Izin/Sakit</h4>
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #FEF3C7; display: flex; align-items: center; justify-content: center; color: #D97706;">
+                        <h4 class="stat-label-text">Total Izin/Sakit</h4>
+                        <div class="stat-icon-orb amber" style="width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem;">
                             <i class="ph ph-envelope-simple"></i>
                         </div>
                     </div>
-                    <div style="font-size: 1.75rem; font-weight: 800; color: #1E293B;">{{ $data['izin'] + $data['sakit'] }} <span style="font-size: 0.85rem; font-weight: 600; color: #94A3B8;">Hari</span></div>
+                    <div class="stat-value">{{ $data['izin'] + $data['sakit'] }} <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Hari</span></div>
                 </div>
 
                 <div class="modern-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <h4 style="font-size: 0.85rem; color: #64748B; font-weight: 600;">Total Tidak Hadir & Alpa</h4>
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #FEE2E2; display: flex; align-items: center; justify-content: center; color: #DC2626;">
+                        <h4 class="stat-label-text">Total Tidak Hadir & Alpa</h4>
+                        <div class="stat-icon-orb red" style="width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem;">
                             <i class="ph ph-x-circle"></i>
                         </div>
                     </div>
-                    <div style="font-size: 1.75rem; font-weight: 800; color: #1E293B;">{{ $data['tidak_hadir'] + $data['alpa'] }} <span style="font-size: 0.85rem; font-weight: 600; color: #94A3B8;">Hari</span></div>
+                    <div class="stat-value">{{ $data['tidak_hadir'] + $data['alpa'] }} <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Hari</span></div>
                 </div>
             </div>
 
             {{-- Tabel Riwayat --}}
-            <div class="card" style="padding: 0; overflow: hidden;">
-                <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
-                    <h3 class="font-bold" style="font-size: 1rem;">
+            <div class="modern-card p-0" style="overflow: hidden;">
+                <div class="glass-card-header">
+                    <h3 class="font-bold">
                         Rincian Harian — 
                         @if($tipeFilter == 'hari')
                             {{ \Carbon\Carbon::parse($filterValue)->locale('id')->isoFormat('D MMMM YYYY') }}
@@ -121,7 +121,7 @@
                         <tbody>
                             @forelse($data['detail_absensi'] as $r)
                             <tr>
-                                <td style="font-weight: 600; color: #1E293B;">{{ \Carbon\Carbon::parse($r->tanggal)->locale('id')->isoFormat('DD MMM YYYY') }}</td>
+                                <td style="font-weight: 600; color: #ffffff;">{{ \Carbon\Carbon::parse($r->tanggal)->locale('id')->isoFormat('DD MMM YYYY') }}</td>
                                 <td>
                                     @if($r->status == 'hadir')
                                         <span class="badge badge-success">Hadir</span>
@@ -135,9 +135,9 @@
                                         <span class="badge badge-danger" style="text-transform: capitalize;">{{ $r->status }}</span>
                                     @endif
                                 </td>
-                                <td style="color: #64748B;">{{ $r->jam_masuk ? \Carbon\Carbon::parse($r->jam_masuk)->format('H:i') : '--:--' }}</td>
-                                <td style="color: #64748B;">{{ $r->jam_pulang ? \Carbon\Carbon::parse($r->jam_pulang)->format('H:i') : '--:--' }}</td>
-                                <td style="color: #475569; font-size: 0.85rem;">{{ $r->keterangan ?: '-' }}</td>
+                                <td>{{ $r->jam_masuk ? \Carbon\Carbon::parse($r->jam_masuk)->format('H:i') : '--:--' }}</td>
+                                <td>{{ $r->jam_pulang ? \Carbon\Carbon::parse($r->jam_pulang)->format('H:i') : '--:--' }}</td>
+                                <td style="font-size: 0.85rem;">{{ $r->keterangan ?: '-' }}</td>
                             </tr>
                             @empty
                             <tr>

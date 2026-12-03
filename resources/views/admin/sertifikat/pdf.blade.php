@@ -5,7 +5,8 @@
     <title>Sertifikat PKL - {{ $sertifikat->user->name ?? '' }}</title>
     <style>
         @page {
-            margin: 25px;
+            size: A4 landscape;
+            margin: 10mm;
         }
         body {
             font-family: 'Times New Roman', Times, serif;
@@ -15,50 +16,46 @@
             padding: 0;
             background: #ffffff;
         }
-        
-        /* Container Page 1 & 2 - Outer Dark Green Border */
+
+        /* Container Page 1 & 2 - Outer Dark Green Border (297x210mm minus 10mm page margins = 277x190mm) */
         .sertifikat-container, .page-2-container {
-            border: 4px solid #14532d; /* Deep Emerald Green */
-            padding: 4px;
+            border: 1.2mm solid #14532d; /* Deep Emerald Green */
+            padding: 1.4mm;
             position: relative;
-            height: 672px; /* Fits A4 Landscape perfectly */
-            box-sizing: content-box;
+            height: 184.6mm; /* 190mm - (1.2mm*2 + 1.4mm*2) - 0.2mm safety = 184.6mm */
             background: #ffffff;
         }
         .sertifikat-container {
             page-break-after: always;
         }
-        
+
         /* Gold Accent Middle Frame */
         .outer-border-accent {
-            border: 2px solid #d4af37; /* Royal Gold */
-            padding: 4px;
-            height: 660px; /* 672px - (4px*2 padding + 2px*2 border) = 660px */
-            box-sizing: content-box;
-            position: relative;
-        }
-        
-        /* Inner Green Frame */
-        .inner-border {
-            border: 2px solid #14532d; /* Deep Emerald Green */
-            padding: 15px 30px;
-            height: 626px; /* 660px - (15px*2 padding + 2px*2 border) = 626px */
-            box-sizing: content-box;
+            border: 0.6mm solid #d4af37; /* Royal Gold */
+            padding: 1.4mm;
+            height: 180.4mm; /* 184.4mm - (0.6mm*2 + 1.4mm*2) = 180.4mm */
             position: relative;
         }
 
-        /* Batik Corner Ornaments */
+        /* Inner Green Frame */
+        .inner-border {
+            border: 0.6mm solid #14532d; /* Deep Emerald Green */
+            padding: 4.5mm 9mm;
+            height: 170.2mm; /* 180.4mm - (0.6mm*2 + 4.5mm*2) = 170.2mm */
+            position: relative;
+        }
+
+        /* Batik Corner Ornaments positioned cleanly inside inner border */
         .corner-ornament {
             position: absolute;
-            width: 80px;
-            height: 80px;
+            width: 21mm;
+            height: 21mm;
             z-index: 2;
-            pointer-events: none;
         }
-        .corner-tl { top: -2px; left: -2px; }
-        .corner-tr { top: -2px; right: -2px; }
-        .corner-bl { bottom: -2px; left: -2px; }
-        .corner-br { bottom: -2px; right: -2px; }
+        .corner-tl { top: 0.8mm; left: 0.8mm; }
+        .corner-tr { top: 0.8mm; right: 0.8mm; }
+        .corner-bl { bottom: 0.8mm; left: 0.8mm; }
+        .corner-br { bottom: 0.8mm; right: 0.8mm; }
 
         .text-center {
             text-align: center;
@@ -107,10 +104,10 @@
         }
         .signature {
             position: absolute;
-            bottom: 22px;
-            right: 45px;
+            bottom: 5.5mm;
+            right: 11mm;
             text-align: center;
-            width: 300px;
+            width: 80mm;
             z-index: 3;
             line-height: 1.25;
         }

@@ -65,6 +65,13 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'attendance_cleanup' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/attendance-cleanup.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'replace_placeholders' => true,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

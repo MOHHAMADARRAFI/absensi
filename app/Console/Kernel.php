@@ -17,13 +17,11 @@ class Kernel extends ConsoleKernel
                  ->everyMinute()
                  ->timezone('Asia/Jakarta');
 
-        // Pembersihan otomatis file foto absensi yang berusia lebih dari 7 hari
-        // Dijalankan setiap hari pukul 01:00 WIB (dini hari saat traffic server rendah)
-        $schedule->command('attendance:clean-old-photos')
-                 ->dailyAt('01:00')
+        // Pembersihan otomatis foto absensi mingguan (> 7 hari) setiap hari Jumat pukul 12:00 WIB
+        $schedule->command('attendance:cleanup-photos')
+                 ->weeklyOn(5, '12:00')
                  ->timezone('Asia/Jakarta')
-                 ->withoutOverlapping()
-                 ->runInBackground();
+                 ->withoutOverlapping();
     }
 
     /**

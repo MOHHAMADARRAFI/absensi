@@ -3,16 +3,16 @@
 @section('title', 'Pengajuan Izin / Sakit')
 
 @section('content')
-<div class="mobile-layout" style="padding-bottom: 2rem;">
-    <div class="mobile-header" style="padding-bottom: 1.5rem; border-radius: 0;">
+<div class="mobile-layout">
+    <div class="mobile-header">
         <div class="d-flex align-center gap-4">
-            <a href="{{ route('peserta.dashboard') }}" style="color: white; font-size: 1.5rem;"><i class="ph ph-arrow-left"></i></a>
+            <a href="{{ route('peserta.dashboard') }}" class="btn-icon-glass"><i class="ph ph-arrow-left"></i></a>
             <h3 class="font-bold">Pengajuan Izin/Sakit</h3>
         </div>
     </div>
 
     <div class="mobile-content">
-        <div class="card mt-4">
+        <div class="modern-card mt-4">
             <form action="{{ route('peserta.submit_izin_sakit') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="form-group">
@@ -23,12 +23,12 @@
                     </select>
                 </div>
 
-                <div class="d-flex gap-4">
-                    <div class="form-group w-100">
+                <div class="form-two-col">
+                    <div class="form-group mb-0 w-100">
                         <label class="form-label">Tanggal Mulai</label>
                         <input type="date" name="tanggal_mulai" class="form-control" required min="{{ date('Y-m-d') }}">
                     </div>
-                    <div class="form-group w-100">
+                    <div class="form-group mb-0 w-100">
                         <label class="form-label">Tanggal Selesai</label>
                         <input type="date" name="tanggal_selesai" class="form-control" required min="{{ date('Y-m-d') }}">
                     </div>

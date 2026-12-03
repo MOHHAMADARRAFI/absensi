@@ -5,11 +5,12 @@
 @push('styles')
 <style>
     @import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
-    /* Radio Pills */
+    /* Radio Pills - Glass Segmented Control */
     .keterangan-selector {
         display: flex;
-        gap: 0.5rem;
-        background: #F1F5F9;
+        gap: 0.4rem;
+        background: rgba(2, 44, 34, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         padding: 0.35rem;
         border-radius: var(--radius-md);
         margin-bottom: 1.5rem;
@@ -17,25 +18,30 @@
     .keterangan-selector label {
         flex: 1;
         text-align: center;
-        padding: 0.75rem 0;
+        padding: 0.7rem 0;
         cursor: pointer;
         font-weight: 600;
-        color: #64748B;
+        color: var(--text-muted);
         border-radius: var(--radius-sm);
-        transition: all 0.2s;
+        transition: all 0.25s ease;
+    }
+    .keterangan-selector label:hover {
+        color: #ffffff;
     }
     .keterangan-selector input[type="radio"] { display: none; }
     .keterangan-selector input[type="radio"]:checked + label {
-        background: white;
-        color: var(--primary);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     /* Webcam */
     .webcam-wrapper {
         position: relative;
-        background: #0f172a;
-        border-radius: 14px;
+        background: rgba(2, 22, 17, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        border-radius: 16px;
         overflow: hidden;
         aspect-ratio: 4/3;
         margin-bottom: 1.5rem;
@@ -54,15 +60,15 @@
     .webcam-overlay {
         position: absolute;
         bottom: 0; left: 0; right: 0;
-        background: linear-gradient(transparent, rgba(0,0,0,0.65));
-        padding: 0.75rem 1rem;
-        display: flex; align-items: center; gap: 0.5rem;
+        background: linear-gradient(transparent, rgba(2, 26, 20, 0.82));
+        padding: 0.85rem 1.1rem;
+        display: flex; align-items: center; gap: 0.55rem;
     }
     .cam-dot {
-        width: 8px; height: 8px; border-radius: 50%;
+        width: 9px; height: 9px; border-radius: 50%;
         background: #ef4444; animation: blink 1s infinite;
     }
-    .cam-dot.on { background: #22c55e; animation: none; }
+    .cam-dot.on { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); animation: none; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
     
     .spin { animation: spin 1s linear infinite; }
@@ -97,12 +103,12 @@
             <div class="modern-card">
                 <div class="form-group">
                     <label class="form-label">NIS / NIM</label>
-                    <input type="text" class="form-control" value="{{ Auth::user()->nis_nim }}" readonly style="background-color: #F8FAFC; color: #475569;">
+                    <input type="text" class="form-control" value="{{ Auth::user()->nis_nim }}" readonly>
                 </div>
 
                 <div class="form-group mb-4">
                     <label class="form-label">Nama Lengkap</label>
-                    <input type="text" class="form-control" value="{{ Auth::user()->name }}" readonly style="background-color: #F8FAFC; color: #475569;">
+                    <input type="text" class="form-control" value="{{ Auth::user()->name }}" readonly>
                 </div>
 
                 @if($type === 'masuk')
@@ -123,7 +129,7 @@
                 <!-- FORM HADIR -->
                 <form id="form-hadir" method="POST" action="{{ $type === 'masuk' ? route('absen.masuk') : route('absen.pulang') }}">
                     @csrf
-                    <div class="form-group mt-4 pt-4" style="border-top: 1px dashed var(--border);">
+                    <div class="form-group mt-4 pt-4" style="border-top: 1px dashed rgba(255, 255, 255, 0.2);">
                         @if($type === 'pulang')
                             <div class="form-group mb-4">
                                 <label class="form-label mb-2">Laporan Kegiatan Hari Ini (Wajib)</label>
@@ -133,8 +139,8 @@
 
                         @if($type === 'masuk')
                             <label class="form-label mb-3 mt-2">Lokasi Anda (Wajib)</label>
-                            <div id="map" style="height: 250px; border-radius: 14px; margin-bottom: 0.5rem; z-index: 1;"></div>
-                            <div id="locationStatus" class="alert alert-warning mb-4" style="font-size: 0.85rem; padding: 0.75rem; border-radius: 8px;">
+                            <div id="map" style="height: 250px; border-radius: 14px; margin-bottom: 0.75rem; z-index: 1; border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);"></div>
+                            <div id="locationStatus" class="alert alert-warning mb-4" style="font-size: 0.85rem; padding: 0.8rem 1rem; border-radius: 12px;">
                                 <i class="ph ph-spinner-gap spin"></i> Mendapatkan lokasi GPS...
                             </div>
                             
@@ -157,7 +163,7 @@
 
                     <input type="hidden" name="foto" id="inputFoto">
 
-                    <button type="button" id="btnSubmitAbsen" class="btn btn-primary w-100" style="padding: 1rem; font-size: 1.1rem; border-radius: var(--radius-lg); background: linear-gradient(135deg, #059669, #10B981); box-shadow: 0 4px 12px rgba(16,185,129,0.3); border: none; color: white;" disabled onclick="submitAbsen()">
+                    <button type="button" id="btnSubmitAbsen" class="btn btn-primary w-100" style="padding: 1rem; font-size: 1.05rem; border-radius: var(--radius-md);" disabled onclick="submitAbsen()">
                         <i class="ph ph-camera"></i>
                         <span>Ambil Foto & Kirim Presensi</span>
                     </button>
@@ -171,7 +177,7 @@
                     <input type="hidden" name="tanggal_mulai" value="{{ date('Y-m-d') }}">
                     <input type="hidden" name="tanggal_selesai" value="{{ date('Y-m-d') }}">
 
-                    <div class="form-group mt-4 pt-4" style="border-top: 1px dashed var(--border);">
+                    <div class="form-group mt-4 pt-4" style="border-top: 1px dashed rgba(255, 255, 255, 0.2);">
                         <label class="form-label">Alasan Singkat</label>
                         <input type="text" name="alasan" class="form-control" required placeholder="Cth: Keperluan keluarga / Sakit demam">
                     </div>
@@ -187,7 +193,7 @@
                         <small class="text-secondary mt-1 d-block" style="font-size: 0.75rem;">Format: JPG, PNG, PDF. Max 2MB.</small>
                     </div>
 
-                    <button type="submit" class="btn btn-warning w-100" style="padding: 1rem; font-size: 1.1rem; border-radius: var(--radius-lg); color: white;">
+                    <button type="submit" class="btn btn-warning w-100" style="padding: 1rem; font-size: 1.05rem; border-radius: var(--radius-md); color: white;">
                         <i class="ph ph-paper-plane-tilt"></i>
                         <span>Kirim Pengajuan</span>
                     </button>

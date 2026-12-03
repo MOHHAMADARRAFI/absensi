@@ -5,11 +5,11 @@
 @push('styles')
 <style>
     .timeline-page {
-        margin-top: 1rem;
+        margin-top: 0.75rem;
     }
     .timeline-page-item {
         position: relative;
-        margin-bottom: 2.5rem;
+        margin-bottom: 2rem;
         display: flex;
         align-items: flex-start;
     }
@@ -18,22 +18,22 @@
     }
     
     .timeline-page-date {
-        width: 6rem;
+        width: 5.75rem;
         flex-shrink: 0;
         text-align: right;
-        padding-right: 1.5rem;
+        padding-right: 1.25rem;
         padding-top: 0.25rem;
     }
     .timeline-page-date .day {
         font-size: 1.75rem;
         font-weight: 800;
-        color: #1E293B;
+        color: #ffffff;
         line-height: 1;
     }
     .timeline-page-date .month {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: #64748B;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--mint);
         text-transform: uppercase;
         margin-top: 0.25rem;
     }
@@ -48,51 +48,55 @@
     }
     .timeline-page-marker {
         position: relative;
-        width: 28px;
-        height: 28px;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 0.9rem;
-        color: white;
+        color: #ffffff;
         z-index: 2;
     }
     
     .timeline-page-item:not(:last-child) .timeline-page-divider::after {
         content: '';
         position: absolute;
-        top: 28px;
-        bottom: -2.5rem;
-        width: 3px;
-        background: #E2E8F0;
+        top: 30px;
+        bottom: -2rem;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.22);
         border-radius: 3px;
         left: 50%;
         transform: translateX(-50%);
     }
 
-    .timeline-page-marker.hadir { background: #10B981; border: 3px solid white; box-shadow: 0 0 0 4px #D1FAE5; }
-    .timeline-page-marker.izin { background: #F59E0B; border: 3px solid white; box-shadow: 0 0 0 4px #FEF3C7; }
-    .timeline-page-marker.sakit { background: #EF4444; border: 3px solid white; box-shadow: 0 0 0 4px #FEE2E2; }
-    .timeline-page-marker.alpa { background: #94A3B8; border: 3px solid white; box-shadow: 0 0 0 4px #F1F5F9; }
+    .timeline-page-marker.hadir { background: #10b981; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28); }
+    .timeline-page-marker.terlambat { background: #f59e0b; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28); }
+    .timeline-page-marker.izin { background: #38bdf8; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28); }
+    .timeline-page-marker.sakit { background: #ef4444; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.28); }
+    .timeline-page-marker.alpa,
+    .timeline-page-marker.tidak_hadir { background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.5); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12); }
 
     .timeline-page-content-wrapper {
         flex-grow: 1;
-        padding-left: 1.5rem;
-        min-width: 0; /* Ensures child elements don't overflow */
+        padding-left: 1.25rem;
+        min-width: 0;
     }
 
     .timeline-page-card {
-        background: white;
-        border: 1px solid #E2E8F0;
-        border-radius: 16px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.07) 100%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-lg);
         padding: 1.5rem;
-        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-        transition: all 0.2s ease-in-out;
+        box-shadow: var(--glass-shadow), var(--glass-highlight);
+        transition: all var(--transition);
     }
     .timeline-page-card:hover {
-        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
-        border-color: #CBD5E1;
+        box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
+        border-color: rgba(167, 243, 208, 0.36);
         transform: translateY(-2px);
     }
 
@@ -100,56 +104,56 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        margin-bottom: 1.25rem;
-        padding-bottom: 1.25rem;
-        border-bottom: 1px dashed #E2E8F0;
+        margin-bottom: 1.15rem;
+        padding-bottom: 1.15rem;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
     }
     .tp-title {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         font-weight: 700;
-        color: #1E293B;
+        color: #ffffff;
     }
     
     .tp-times {
         display: flex;
-        gap: 1rem;
+        gap: 0.75rem;
         margin-top: 0.75rem;
         flex-wrap: wrap;
     }
     .tp-time-box {
         display: flex;
         flex-direction: column;
-        background: #F8FAFC;
-        padding: 0.5rem 0.75rem;
-        border-radius: 8px;
-        border: 1px solid #F1F5F9;
+        background: rgba(2, 44, 34, 0.36);
+        padding: 0.55rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
         flex: 1;
-        min-width: 100px;
+        min-width: 110px;
     }
-    .tp-time-box span { font-size: 0.7rem; color: #64748B; font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
-    .tp-time-box strong { font-size: 1rem; color: #1E293B; }
+    .tp-time-box span { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+    .tp-time-box strong { font-size: 1rem; color: #ffffff; }
 
     .tp-content-box {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 10px;
-        padding: 1.25rem;
+        background: rgba(2, 44, 34, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 1.15rem;
     }
     .tp-content-title {
         font-weight: 700;
-        color: #334155;
-        font-size: 0.9rem;
+        color: var(--mint-soft);
+        font-size: 0.88rem;
         margin-bottom: 0.5rem;
         display: flex;
         align-items: center;
         gap: 0.5rem;
     }
     .tp-content-text {
-        color: #475569;
-        font-size: 0.95rem;
+        color: var(--text-soft);
+        font-size: 0.93rem;
         line-height: 1.6;
         word-wrap: break-word;
         overflow-wrap: break-word;
@@ -157,66 +161,12 @@
     }
     
     .tp-footer {
-        margin-top: 1.25rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid #F1F5F9;
+        margin-top: 1.15rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
         display: flex;
         gap: 0.75rem;
         flex-wrap: wrap;
-    }
-
-    /* Modal Styles */
-    .custom-modal-overlay {
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(15, 23, 42, 0.5);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        backdrop-filter: blur(4px);
-    }
-    .custom-modal-overlay.active { display: flex; }
-    .custom-modal {
-        background: white;
-        border-radius: 16px;
-        width: 100%;
-        max-width: 500px;
-        padding: 1.5rem;
-        box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
-        transform: scale(0.95);
-        opacity: 0;
-        transition: all 0.2s;
-    }
-    .custom-modal-overlay.active .custom-modal {
-        transform: scale(1);
-        opacity: 1;
-    }
-    .custom-modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid #E2E8F0;
-    }
-    .custom-modal-title { font-weight: 700; font-size: 1.1rem; color: #1E293B; }
-    .custom-modal-close {
-        background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748B;
-    }
-    .custom-modal-close:hover { color: #0F172A; }
-    .custom-modal-body textarea {
-        width: 100%;
-        min-height: 120px;
-        padding: 0.75rem;
-        border: 1px solid #CBD5E1;
-        border-radius: 8px;
-        font-family: inherit;
-        font-size: 0.95rem;
-        resize: vertical;
-    }
-    .custom-modal-footer {
-        display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;
     }
 
     /* Responsive Styles */
@@ -231,7 +181,7 @@
             text-align: left;
             padding-right: 0;
             padding-top: 0;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
             display: flex;
             align-items: baseline;
             gap: 0.5rem;
@@ -241,7 +191,7 @@
         }
         .timeline-page-date .month {
             margin-top: 0;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
         .timeline-page-divider {
             display: none;
@@ -255,7 +205,7 @@
         }
         .tp-header {
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.85rem;
             align-items: flex-start;
         }
         .tp-title {
@@ -297,9 +247,9 @@
             
             @if($riwayat->count() == 0)
                 <div class="modern-card text-center py-5">
-                    <i class="ph ph-clock-dashed mb-3" style="font-size: 3rem; color: #94A3B8;"></i>
-                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #1E293B;">Belum Ada Riwayat</h3>
-                    <p style="color: #64748B;">Aktivitas presensi Anda akan muncul di sini.</p>
+                    <i class="ph ph-clock-dashed mb-3" style="font-size: 3rem; color: var(--mint); opacity: 0.75;"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #ffffff;">Belum Ada Riwayat</h3>
+                    <p style="color: var(--text-muted);">Aktivitas presensi Anda akan muncul di sini.</p>
                 </div>
             @else
                 <div class="timeline-page">
@@ -332,9 +282,9 @@
                                     <div>
                                         <div class="tp-title">
                                             @if($r->status == 'hadir')
-                                                <span style="color: #10B981;">Hadir & Mengikuti PKL</span>
+                                                <span style="color: #6ee7b7;">Hadir & Mengikuti PKL</span>
                                             @else
-                                                <span style="color: #F59E0B; text-transform: capitalize;">{{ $r->status }}</span>
+                                                <span style="color: #fde68a; text-transform: capitalize;">{{ $r->status }}</span>
                                             @endif
                                         </div>
                                         @if($r->status == 'hadir' || $r->status == 'terlambat')
@@ -365,9 +315,9 @@
                                     @if($r->status == 'hadir' || $r->status == 'terlambat')
                                         <div class="tp-content-title" style="display: flex; justify-content: space-between;">
                                             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                                <i class="ph ph-notebook" style="font-size: 1.2rem; color: #059669;"></i> Laporan Kegiatan:
+                                                <i class="ph ph-notebook" style="font-size: 1.2rem; color: #6ee7b7;"></i> Laporan Kegiatan:
                                             </div>
-                                            <button type="button" class="btn btn-outline" style="padding: 0.2rem 0.6rem; font-size: 0.75rem; border-color: #CBD5E1; color: #64748B; border-radius: 6px;" onclick="openEditModal({{ $r->id }}, `{{ htmlspecialchars($r->keterangan ?? '') }}`)">
+                                            <button type="button" class="btn btn-outline btn-glass-sm" onclick="openEditModal({{ $r->id }}, `{{ htmlspecialchars($r->keterangan ?? '') }}`)">
                                                 <i class="ph ph-pencil-simple"></i> Edit
                                             </button>
                                         </div>
@@ -375,11 +325,11 @@
                                             @if($r->keterangan)
                                                 {{ $r->keterangan }}
                                             @else
-                                                <span style="color: #94A3B8; font-style: italic;">Belum ada laporan kegiatan hari ini (diisi saat absen pulang).</span>
+                                                <span style="color: var(--text-muted); font-style: italic;">Belum ada laporan kegiatan hari ini (diisi saat absen pulang).</span>
                                             @endif
                                         </div>
                                     @else
-                                        <div class="tp-content-title"><i class="ph ph-info" style="font-size: 1.2rem; color: #D97706;"></i> Keterangan {{ ucfirst($r->status) }}:</div>
+                                        <div class="tp-content-title"><i class="ph ph-info" style="font-size: 1.2rem; color: #fde68a;"></i> Keterangan {{ ucfirst($r->status) }}:</div>
                                         <div class="tp-content-text">
                                             {{ $r->keterangan ?? 'Tidak ada keterangan tambahan.' }}
                                         </div>
@@ -390,23 +340,23 @@
                                 <div class="tp-footer">
                                     @if($r->foto_masuk)
                                         @if(Storage::disk('public')->exists($r->foto_masuk))
-                                            <a href="{{ asset('storage/' . $r->foto_masuk) }}" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; gap: 0.3rem;">
+                                            <a href="{{ asset('storage/' . $r->foto_masuk) }}" target="_blank" class="btn btn-outline btn-glass-sm">
                                                 <i class="ph ph-image"></i> Foto Masuk
                                             </a>
                                         @else
-                                            <span style="font-size: 0.75rem; color: #64748b; padding: 0.35rem 0.65rem; background: #f1f5f9; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed #cbd5e1;">
-                                                <i class="ph ph-image-broken"></i> Foto Masuk (dibersihkan > 7 hari)
+                                            <span style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.88); padding: 0.35rem 0.65rem; background: rgba(2, 44, 34, 0.45); border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed rgba(255,255,255,0.28);">
+                                                <i class="ph ph-image-broken" style="color: #a7f3d0;"></i> Foto Masuk: Foto telah dibersihkan otomatis
                                             </span>
                                         @endif
                                     @endif
                                     @if($r->foto_pulang)
                                         @if(Storage::disk('public')->exists($r->foto_pulang))
-                                            <a href="{{ asset('storage/' . $r->foto_pulang) }}" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; gap: 0.3rem;">
+                                            <a href="{{ asset('storage/' . $r->foto_pulang) }}" target="_blank" class="btn btn-outline btn-glass-sm">
                                                 <i class="ph ph-image"></i> Foto Pulang
                                             </a>
                                         @else
-                                            <span style="font-size: 0.75rem; color: #64748b; padding: 0.35rem 0.65rem; background: #f1f5f9; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed #cbd5e1;">
-                                                <i class="ph ph-image-broken"></i> Foto Pulang (dibersihkan > 7 hari)
+                                            <span style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.88); padding: 0.35rem 0.65rem; background: rgba(2, 44, 34, 0.45); border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed rgba(255,255,255,0.28);">
+                                                <i class="ph ph-image-broken" style="color: #a7f3d0;"></i> Foto Pulang: Foto telah dibersihkan otomatis
                                             </span>
                                         @endif
                                     @endif
@@ -443,7 +393,7 @@
             </div>
             <div class="custom-modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeEditModal()">Batal</button>
-                <button type="submit" class="btn btn-primary" style="background: #059669; border: none;">Simpan Perubahan</button>
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
             </div>
         </form>
     </div>

@@ -29,10 +29,69 @@ class AdminController extends Controller
             ->whereDate('tanggal', now()->format('Y-m-d'))
             ->get();
 
+        $cleanupMonitoring = $this->getCleanupMonitoringData();
+
         return view('admin.dashboard', compact(
             'totalPeserta', 'hadirHariIni', 'izinHariIni', 'sakitHariIni',
-            'absensiHariIni'
+            'absensiHariIni', 'cleanupMonitoring'
         ));
+    }
+
+    /**
+     * Mengambil data monitoring pembersihan foto absensi otomatis untuk dashboard admin.
+     */
+    private function getCleanupMonitoringData(): array
+    {
+        $now = \Carbon\Carbon::now('Asia/Jakarta');
+        $todayAtNoon = $now->copy()->startOfDay()->setTime(12, 0, 0);
+        if ($now->dayOfWeek === \Carbon\Carbon::FRIDAY && $now->lt($todayAtNoon)) {
+            $nextRun = $todayAtNoon;
+        } else {
+            $nextRun = $now->copy()->next(\Carbon\Carbon::FRIDAY)->setTime(12, 0, 0);
+        }
+
+        $statusPath = storage_path('app/attendance_cleanup_status.json');
+        $statusData = [];
+        if (file_exists($statusPath)) {
+            $decoded = json_decode((string) file_get_contents($statusPath), true);
+            if (is_array($decoded)) {
+                $statusData = $decoded;
+            }
+        }
+
+        $isSchedulerRunning = \App\Support\SchedulerMonitor::isScheduleWorkerRunning();
+        $workerMeta = \App\Support\SchedulerMonitor::getWorkerMeta();
+
+        $lastRunLabel = !empty($statusData['last_run_at'])
+            ? \Carbon\Carbon::parse($statusData['last_run_at'], 'Asia/Jakarta')
+                ->locale('id')
+                ->isoFormat('dddd, D MMMM Y • HH:mm') . ' WIB'
+            : 'Belum pernah dijalankan';
+
+        $lastTickLabel = ($isSchedulerRunning && !empty($workerMeta['last_tick_at']))
+            ? \Carbon\Carbon::parse($workerMeta['last_tick_at'], 'Asia/Jakarta')
+                ->locale('id')
+                ->isoFormat('D MMM Y • HH:mm') . ' WIB'
+            : null;
+
+        $deletedCount = (int) ($statusData['total_deleted'] ?? ($statusData['deleted_count'] ?? 0));
+        $formattedSize = $statusData['total_formatted_size'] ?? ($statusData['formatted_size'] ?? '0 B');
+
+        return [
+            'scheduler_running' => $isSchedulerRunning,
+            'scheduler_mode' => 'Laravel Scheduler (schedule:work)',
+            'schedule_label' => 'Jumat, pukul 12:00 WIB',
+            'retention_days' => (int) ($statusData['retention_days'] ?? 7),
+            'status' => $isSchedulerRunning ? 'Aktif' : 'Tidak Aktif',
+            'status_detail' => $isSchedulerRunning
+                ? 'Aktif (schedule:work berjalan)'
+                : 'Tidak Aktif (schedule:work belum berjalan)',
+            'deleted_count' => $deletedCount,
+            'formatted_size' => $formattedSize,
+            'last_run_label' => $lastRunLabel,
+            'next_run_label' => $nextRun->locale('id')->isoFormat('dddd, D MMMM Y • HH:mm') . ' WIB',
+            'last_tick_label' => $lastTickLabel,
+        ];
     }
 
     public function peserta()

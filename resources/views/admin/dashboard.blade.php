@@ -4,59 +4,18 @@
 
 @push('styles')
 <style>
-    /* Modal Styles */
-    .custom-modal-overlay {
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(15, 23, 42, 0.5);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        backdrop-filter: blur(4px);
-    }
-    .custom-modal-overlay.active { display: flex; }
-    .custom-modal {
-        background: white;
-        border-radius: 16px;
-        width: 100%;
-        max-width: 500px;
-        padding: 1.5rem;
-        box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
-        transform: scale(0.95);
-        opacity: 0;
-        transition: all 0.2s;
-    }
-    .custom-modal-overlay.active .custom-modal {
-        transform: scale(1);
-        opacity: 1;
-    }
-    .custom-modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid #E2E8F0;
-    }
-    .custom-modal-title { font-weight: 700; font-size: 1.1rem; color: #1E293B; }
-    .custom-modal-close {
-        background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748B;
-    }
-    .custom-modal-close:hover { color: #0F172A; }
-    .custom-modal-body {
-        max-height: 60vh;
-        overflow-y: auto;
-    }
-    .custom-modal-footer {
-        display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;
-    }
-    
     .keterangan-cell {
-        font-size: 0.8rem; color: #475569; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: color 0.2s;
+        font-size: 0.82rem;
+        color: var(--text-soft);
+        max-width: 220px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+        transition: color 0.2s;
     }
     .keterangan-cell:hover {
-        color: #2563EB;
+        color: var(--mint);
         text-decoration: underline;
     }
 </style>
@@ -76,7 +35,7 @@
                 </button>
                 <div>
                     <div class="student-eyebrow">Ringkasan</div>
-                    <h1 style="font-size: 1.25rem; font-weight: 800; color: #1E293B; letter-spacing: -0.02em;">Dashboard Admin</h1>
+                    <h1>Dashboard Admin</h1>
                 </div>
             </div>
             <div class="student-date">
@@ -90,42 +49,42 @@
             {{-- Stat Cards --}}
             <div class="stat-grid">
                 <div class="modern-card d-flex align-center gap-4">
-                    <div style="padding: 0.875rem; background: rgba(59,130,246,0.1); border-radius: 50%; color: var(--primary); flex-shrink: 0;">
-                        <i class="ph ph-users" style="font-size: 1.75rem;"></i>
+                    <div class="stat-icon-orb blue">
+                        <i class="ph ph-users"></i>
                     </div>
                     <div>
-                        <p class="text-secondary font-semibold" style="font-size: 0.8rem;">Total Peserta PKL</p>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; margin-top: 0.1rem;">{{ $totalPeserta }}</h3>
+                        <p class="stat-label-text">Total Peserta PKL</p>
+                        <h3 class="stat-value">{{ $totalPeserta }}</h3>
                     </div>
                 </div>
 
                 <div class="modern-card d-flex align-center gap-4">
-                    <div style="padding: 0.875rem; background: rgba(16,185,129,0.1); border-radius: 50%; color: var(--success); flex-shrink: 0;">
-                        <i class="ph ph-check-circle" style="font-size: 1.75rem;"></i>
+                    <div class="stat-icon-orb green">
+                        <i class="ph ph-check-circle"></i>
                     </div>
                     <div>
-                        <p class="text-secondary font-semibold" style="font-size: 0.8rem;">Hadir Hari Ini</p>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; margin-top: 0.1rem;">{{ $hadirHariIni }}</h3>
+                        <p class="stat-label-text">Hadir Hari Ini</p>
+                        <h3 class="stat-value">{{ $hadirHariIni }}</h3>
                     </div>
                 </div>
 
                 <div class="modern-card d-flex align-center gap-4">
-                    <div style="padding: 0.875rem; background: rgba(245,158,11,0.1); border-radius: 50%; color: var(--warning); flex-shrink: 0;">
-                        <i class="ph ph-envelope-simple" style="font-size: 1.75rem;"></i>
+                    <div class="stat-icon-orb amber">
+                        <i class="ph ph-envelope-simple"></i>
                     </div>
                     <div>
-                        <p class="text-secondary font-semibold" style="font-size: 0.8rem;">Izin Hari Ini</p>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; margin-top: 0.1rem;">{{ $izinHariIni }}</h3>
+                        <p class="stat-label-text">Izin Hari Ini</p>
+                        <h3 class="stat-value">{{ $izinHariIni }}</h3>
                     </div>
                 </div>
 
                 <div class="modern-card d-flex align-center gap-4">
-                    <div style="padding: 0.875rem; background: rgba(239,68,68,0.1); border-radius: 50%; color: var(--danger); flex-shrink: 0;">
-                        <i class="ph ph-first-aid" style="font-size: 1.75rem;"></i>
+                    <div class="stat-icon-orb red">
+                        <i class="ph ph-first-aid"></i>
                     </div>
                     <div>
-                        <p class="text-secondary font-semibold" style="font-size: 0.8rem;">Sakit Hari Ini</p>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; margin-top: 0.1rem;">{{ $sakitHariIni }}</h3>
+                        <p class="stat-label-text">Sakit Hari Ini</p>
+                        <h3 class="stat-value">{{ $sakitHariIni }}</h3>
                     </div>
                 </div>
             </div>
@@ -134,8 +93,8 @@
 
             {{-- Tabel Absensi Hari Ini --}}
             <div class="modern-card p-0" style="overflow: hidden;">
-                <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
-                    <h3 class="font-bold" style="font-size: 1rem;">Presensi Hari Ini</h3>
+                <div class="glass-card-header">
+                    <h3 class="font-bold">Presensi Hari Ini</h3>
                     <span class="badge badge-info" style="font-size: 0.75rem;">
                         {{ $absensiHariIni->count() }} peserta
                     </span>
@@ -156,18 +115,18 @@
                             @forelse($absensiHariIni as $absen)
                             <tr>
                                 <td>
-                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                        <div style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #1D4ED8, #3B82F6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">
+                                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                                        <div class="user-avatar-chip">
                                             {{ substr($absen->user->name, 0, 1) }}
                                         </div>
                                         <div>
-                                            <div class="font-semibold" style="font-size: 0.875rem;">{{ $absen->user->name }}</div>
+                                            <div class="font-semibold" style="font-size: 0.875rem; color: #ffffff;">{{ $absen->user->name }}</div>
                                             <div class="text-secondary" style="font-size: 0.72rem;">{{ $absen->user->nis_nim }}</div>
                                         </div>
                                     </div>
                                 </td>
-                                <td style="font-size: 0.875rem; color: #475569;">{{ $absen->user->divisi ?? '-' }}</td>
-                                <td style="font-weight: 600; font-size: 0.875rem;">
+                                <td style="font-size: 0.875rem;">{{ $absen->user->divisi ?? '-' }}</td>
+                                <td style="font-weight: 600; font-size: 0.875rem; color: #ffffff;">
                                     {{ $absen->jam_masuk ? date('H:i', strtotime($absen->jam_masuk)) : '-' }}
                                 </td>
                                 <td style="font-size: 0.875rem;">
@@ -183,9 +142,9 @@
                                     @elseif($absen->status == 'sakit')
                                         <span class="badge badge-danger">Sakit</span>
                                     @elseif($absen->status == 'tidak_hadir' || $absen->status == 'alpa')
-                                        <span class="badge" style="background:#FEE2E2; color:#EF4444; border: 1px solid #FCA5A5;">Tidak Hadir</span>
+                                        <span class="badge badge-danger">Tidak Hadir</span>
                                     @else
-                                        <span class="badge" style="background:#F1F5F9; color:#64748B; border: 1px solid #E2E8F0;">{{ ucfirst($absen->status) }}</span>
+                                        <span class="badge badge-gray">{{ ucfirst($absen->status) }}</span>
                                     @endif
                                 </td>
                                 <td>
@@ -194,20 +153,99 @@
                                             {{ $absen->keterangan }}
                                         </div>
                                     @else
-                                        <div style="font-size: 0.8rem; color: #475569;">-</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">-</div>
                                     @endif
                                 </td>
                             </tr>
                             @empty
                             <tr>
                                 <td colspan="6" class="text-center text-secondary" style="padding: 2.5rem;">
-                                    <i class="ph ph-calendar-blank" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; opacity: 0.3;"></i>
+                                    <i class="ph ph-calendar-blank" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; color: #a7f3d0; opacity: 0.9;"></i>
                                     Belum ada data presensi hari ini.
                                 </td>
                             </tr>
                             @endforelse
                         </tbody>
                     </table>
+                </div>
+            </div>
+
+            {{-- Monitoring Pembersihan Foto Otomatis --}}
+            @php
+                $monitor = $cleanupMonitoring ?? [
+                    'scheduler_running' => false,
+                    'scheduler_mode' => 'Laravel Scheduler (schedule:work)',
+                    'schedule_label' => 'Jumat, pukul 12:00 WIB',
+                    'retention_days' => 7,
+                    'status' => 'Tidak Aktif',
+                    'status_detail' => 'Tidak Aktif (schedule:work belum berjalan)',
+                    'deleted_count' => 0,
+                    'formatted_size' => '0 B',
+                    'last_run_label' => 'Belum pernah dijalankan',
+                    'next_run_label' => 'Jumat pukul 12:00 WIB',
+                    'last_tick_label' => null,
+                ];
+                $isSchedulerRunning = !empty($monitor['scheduler_running']);
+            @endphp
+            <div class="modern-card mt-4">
+                <div class="d-flex justify-between align-center mb-3" style="flex-wrap: wrap; gap: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.16); padding-bottom: 1rem;">
+                    <div class="d-flex align-center gap-2">
+                        <div class="stat-icon-orb green" style="width: 42px; height: 42px; border-radius: 12px; font-size: 1.3rem;">
+                            <i class="ph ph-broom"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold" style="font-size: 1.02rem; margin: 0; color: #ffffff;">Pembersihan Foto Otomatis</h3>
+                            <p style="font-size: 0.8rem; margin: 0.1rem 0 0; color: #d1fae5;">Dokumentasi foto Presensi Masuk &amp; Pulang (data absensi tetap tersimpan)</p>
+                        </div>
+                    </div>
+                    @if($isSchedulerRunning)
+                        <span class="badge badge-success">
+                            <i class="ph ph-check-circle"></i> Scheduler Aktif
+                        </span>
+                    @else
+                        <span class="badge badge-warning">
+                            <i class="ph ph-warning-circle"></i> Scheduler Tidak Aktif
+                        </span>
+                    @endif
+                </div>
+
+                <div class="cleanup-monitor-grid">
+                    <div class="cleanup-monitor-item">
+                        <span>Jadwal Laravel Scheduler</span>
+                        <strong>{{ $monitor['schedule_label'] }}</strong>
+                    </div>
+                    <div class="cleanup-monitor-item">
+                        <span>Masa Penyimpanan</span>
+                        <strong>{{ $monitor['retention_days'] }} Hari</strong>
+                    </div>
+                    <div class="cleanup-monitor-item">
+                        <span>Status Laravel Scheduler</span>
+                        <strong style="color: {{ $isSchedulerRunning ? '#a7f3d0' : '#fde68a' }};">{{ $monitor['status_detail'] }}</strong>
+                    </div>
+                    <div class="cleanup-monitor-item">
+                        <span>Foto Berhasil Dihapus</span>
+                        <strong>{{ $monitor['deleted_count'] }} file <span style="display: inline; font-size: 0.76rem; color: #a7f3d0; font-weight: 600;">({{ $monitor['formatted_size'] }})</span></strong>
+                    </div>
+                    <div class="cleanup-monitor-item">
+                        <span>Waktu Terakhir Pembersihan</span>
+                        <strong>{{ $monitor['last_run_label'] }}</strong>
+                    </div>
+                    <div class="cleanup-monitor-item">
+                        <span>Jadwal Pembersihan Berikutnya</span>
+                        <strong>{{ $monitor['next_run_label'] }}</strong>
+                    </div>
+                </div>
+
+                <div style="margin-top: 0.85rem; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(2, 44, 34, 0.36); border: 1px solid rgba(167, 243, 208, 0.18); font-size: 0.8rem; color: #d1fae5; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                    <span>
+                        <i class="ph ph-terminal-window" style="vertical-align: middle; margin-right: 0.3rem; color: #a7f3d0;"></i>
+                        Laravel Scheduler membutuhkan proses <code style="background: rgba(255, 255, 255, 0.12); padding: 0.12rem 0.4rem; border-radius: 6px; color: #ffffff;">php artisan schedule:work</code> yang sedang berjalan.
+                    </span>
+                    @if($isSchedulerRunning && !empty($monitor['last_tick_label']))
+                        <span style="font-size: 0.76rem; color: #a7f3d0;">Pemeriksaan terakhir: {{ $monitor['last_tick_label'] }}</span>
+                    @elseif(!$isSchedulerRunning)
+                        <span style="font-size: 0.76rem; color: #fde68a;">Jalankan perintah tersebut di terminal agar pembersihan otomatis aktif.</span>
+                    @endif
                 </div>
             </div>
 
@@ -223,7 +261,7 @@
             <button class="custom-modal-close" onclick="closeDetailModal()"><i class="ph ph-x"></i></button>
         </div>
         <div class="custom-modal-body">
-            <div id="detailKeteranganText" style="font-size: 0.95rem; line-height: 1.6; color: #475569; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word;"></div>
+            <div id="detailKeteranganText" style="font-size: 0.95rem; line-height: 1.6; color: var(--text-soft); word-wrap: break-word; overflow-wrap: break-word; word-break: break-word;"></div>
         </div>
         <div class="custom-modal-footer">
             <button type="button" class="btn btn-outline" onclick="closeDetailModal()">Tutup</button>
